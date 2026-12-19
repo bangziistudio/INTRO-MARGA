@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Intro Marga MS — Official Member Introduction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0a08; --panel:#171410; --panel2:#1e1a15; --line:#38302a; --line-soft:#2a251f;
+    --text:#f4ede1; --muted:#a89c8a; --faint:#7d7263;
+    --gold:#d9b878; --gold-2:#f0dcab; --gold-deep:#a9853f;
+    --danger:#e5736b; --ok:#8fd0a4;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(900px 520px at 50% -120px, rgba(217,184,120,.16), transparent 65%),
+      radial-gradient(700px 500px at 110% 40%, rgba(120,80,30,.10), transparent 60%),
+      radial-gradient(700px 500px at -10% 80%, rgba(120,80,30,.08), transparent 60%),
+      var(--bg);
+    min-height:100vh;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 8px);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 56px}
+
+  /* ---------- header ---------- */
+  header{text-align:center;padding:10px 0 26px}
+  .crest{
+    width:92px;height:92px;margin:0 auto 16px;border-radius:22px;overflow:hidden;position:relative;
+    border:1px solid rgba(217,184,120,.55);
+    background:radial-gradient(120% 120% at 80% 0%, #5a1f1a 0%, #1c1712 45%, #0d0b09 100%);
+    box-shadow:0 14px 38px rgba(0,0,0,.6), 0 0 0 6px rgba(217,184,120,.06);
+    display:grid;place-items:center;
+  }
+  .crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .crest .mono{font-family:Cinzel,serif;font-weight:800;font-size:34px;letter-spacing:.04em;color:#f5ead2;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+  .crest .crown{position:absolute;top:9px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:13px;line-height:1}
+  .crest .sub{position:absolute;bottom:9px;left:0;right:0;font-size:8.5px;letter-spacing:.28em;color:var(--gold-2);text-transform:uppercase}
+  h1{
+    margin:0;font-family:Cinzel,serif;font-weight:700;
+    font-size:clamp(26px,5.4vw,40px);letter-spacing:.22em;text-indent:.22em;color:#f7efdd;
+  }
+  .tagline{margin:8px 0 0;font-size:11px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:var(--muted)}
+  .rule{display:flex;align-items:center;gap:12px;max-width:340px;margin:18px auto 0;color:var(--gold)}
+  .rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(217,184,120,.6))}
+  .rule::after{background:linear-gradient(90deg,rgba(217,184,120,.6),transparent)}
+  .rule span{font-size:10px}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:26px;align-items:start}
+  @media (max-width:920px){.layout{grid-template-columns:1fr}}
+
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:24px;box-shadow:0 22px 50px rgba(0,0,0,.45);
+  }
+  .card h2{
+    margin:0 0 4px;font-family:Cinzel,serif;font-weight:600;font-size:19px;letter-spacing:.14em;color:#f2e7d0;
+  }
+  .card .hint{margin:0 0 20px;font-size:13px;color:var(--muted);line-height:1.55}
+  .section-label{
+    margin:24px 0 12px;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-label::after{content:"";height:1px;flex:1;background:var(--line-soft)}
+  .section-label:first-of-type{margin-top:4px}
+
+  /* ---------- uploads ---------- */
+  .uploads{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:560px){.uploads{grid-template-columns:1fr}}
+  .upload{
+    border:1.5px dashed #4a4034;border-radius:14px;padding:14px 12px;text-align:center;cursor:pointer;
+    background:rgba(0,0,0,.28);transition:border-color .18s,background .18s;position:relative;min-height:132px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  }
+  .upload:hover,.upload.drag{border-color:var(--gold);background:rgba(217,184,120,.07)}
+  .upload:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .upload .thumb{
+    width:56px;height:56px;border-radius:50%;object-fit:cover;display:none;
+    border:2px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.5);
+  }
+  .upload.has-img .thumb{display:block}
+  .upload.has-img .up-icon{display:none}
+  .up-icon{color:var(--gold);display:grid;place-items:center}
+  .upload .up-title{font-size:12.5px;font-weight:700;color:var(--text);line-height:1.35}
+  .upload .up-sub{font-size:11px;color:var(--faint);line-height:1.4}
+  .upload .remove{
+    position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(10,8,6,.85);color:#f0c9c4;font-size:15px;cursor:pointer;display:none;place-items:center;
+  }
+  .upload.has-img .remove{display:grid}
+  .upload input[type=file]{
+    width:100%;margin-top:8px;font:inherit;font-size:11.5px;color:var(--muted);cursor:pointer;
+    background:rgba(217,184,120,.08);border:1px solid rgba(217,184,120,.35);border-radius:9px;
+    padding:5px;min-height:44px;
+  }
+  .upload input[type=file]::file-selector-button{
+    font:inherit;font-weight:700;font-size:12px;color:#241a0c;cursor:pointer;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));border:0;border-radius:7px;
+    padding:9px 12px;margin-right:8px;min-height:36px;
+  }
+  .upload .remove{z-index:2}
+
+  .toggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+  .toggle{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);cursor:pointer;padding:8px 0;min-height:36px}
+  .toggle input{appearance:none;width:40px;height:23px;border-radius:99px;background:#332c24;position:relative;cursor:pointer;transition:background .18s;flex:none;margin:0}
+  .toggle input::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#cbbfa8;transition:transform .18s,background .18s}
+  .toggle input:checked{background:var(--gold-deep)}
+  .toggle input:checked::after{transform:translateX(17px);background:#fff7e6}
+
+  /* ---------- fields ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.grid2{grid-template-columns:1fr}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .field label .req{color:var(--gold)}
+  .field input[type=text],.field input[type=number],.field select,.field textarea{
+    width:100%;background:#0a0908;border:1px solid var(--line);border-radius:11px;color:var(--text);
+    font:inherit;font-size:15px;padding:12px 14px;min-height:48px;transition:border-color .15s, box-shadow .15s;
+  }
+  .field textarea{min-height:76px;resize:vertical;line-height:1.5}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,184,120,.18);
+  }
+  .field input::placeholder,.field textarea::placeholder{color:#5f564a}
+  .field.invalid input,.field.invalid select{border-color:var(--danger)}
+  .field .err{display:none;margin-top:6px;font-size:12.5px;color:var(--danger)}
+  .field.invalid .err{display:block}
+  .tiktok-link{display:none;margin-top:7px;font-size:12.5px}
+  .tiktok-link a{color:var(--gold-2);text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:6px 0;min-height:32px}
+  .tiktok-link a:hover{text-decoration:underline}
+  .char-count{float:right;font-size:11px;color:var(--faint);letter-spacing:0;text-transform:none;font-weight:500}
+
+  /* ---------- sliders / themes ---------- */
+  .sliders{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}
+  @media (max-width:560px){.sliders{grid-template-columns:1fr}}
+  .slider label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
+  .slider label output{color:var(--gold-2);font-variant-numeric:tabular-nums}
+  .slider input[type=range]{width:100%;accent-color:var(--gold);height:36px;margin:0;cursor:pointer}
+  .drag-note{font-size:12px;color:var(--faint);margin:4px 0 0;line-height:1.5}
+
+  .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  .swatch{
+    display:flex;align-items:center;gap:9px;padding:8px 14px 8px 9px;border-radius:99px;cursor:pointer;min-height:44px;
+    background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:13px;font-weight:600;
+    transition:border-color .15s,color .15s;
+  }
+  .swatch .dot{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.25)}
+  .swatch[aria-pressed=true]{border-color:var(--gold);color:var(--text);background:rgba(217,184,120,.09)}
+  .ratios{display:flex;gap:10px;flex-wrap:wrap}
+  .ratio{
+    flex:1;min-width:96px;padding:10px;border-radius:12px;cursor:pointer;min-height:52px;text-align:center;
+    background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--muted);font:inherit;
+  }
+  .ratio b{display:block;font-size:14px;color:var(--text)}
+  .ratio small{font-size:11px}
+  .ratio[aria-pressed=true]{border-color:var(--gold);background:rgba(217,184,120,.09)}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;cursor:pointer;
+    font:inherit;font-weight:800;letter-spacing:.08em;min-height:52px;padding:13px 20px;border:1px solid transparent;
+    transition:transform .12s, filter .15s, background .15s;text-decoration:none;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#241a0c;width:100%;font-size:15px;box-shadow:0 12px 28px rgba(169,133,63,.28)}
+  .btn-gold:hover{filter:brightness(1.06)}
+  .btn-ghost{background:rgba(0,0,0,.3);border-color:var(--line);color:var(--text);font-size:13.5px;flex:1}
+  .btn-ghost:hover{border-color:var(--gold)}
+  .btn-danger-ghost{background:transparent;border-color:#4a332f;color:#e0a49e;font-size:13.5px}
+  .btn-danger-ghost.confirm{background:#5a2620;color:#ffe3de;border-color:#8a4038}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .form-note{margin:14px 0 0;font-size:12.5px;color:var(--faint);line-height:1.6;text-align:center}
+
+  /* ---------- preview ---------- */
+  .preview-card{position:sticky;top:18px}
+  @media (max-width:920px){.preview-card{position:static}}
+  .canvas-shell{
+    position:relative;border-radius:14px;overflow:hidden;background:#0a0908;
+    border:1px solid var(--line-soft);box-shadow:0 26px 60px rgba(0,0,0,.55);
+  }
+  canvas#card{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+  canvas#card:active{cursor:grabbing}
+  .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,240,200,.28) 50%,transparent 70%);transform:translateX(-120%)}
+  .shine.go{animation:shine .9s ease forwards}
+  @keyframes shine{to{transform:translateX(120%)}}
+  .preview-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:var(--faint)}
+  .live-dot{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px}
+  .live-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.shine.go{animation:none}.live-dot::before{animation:none}html{scroll-behavior:auto}}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 22px);
+    transform:translate(-50%,16px);background:#241e16;color:#f7efdd;border:1px solid rgba(217,184,120,.5);
+    padding:13px 20px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 18px 44px rgba(0,0,0,.6);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:min(92vw,440px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+
+  /* ---------- demo gate / banner ---------- */
+  body.locked{overflow:hidden;height:100dvh}
+  body.locked .wrap{visibility:hidden}
+  .demo-banner{
+    display:none;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    max-width:1180px;margin:0 auto 20px;padding:14px 18px;border-radius:14px;
+    background:linear-gradient(180deg,rgba(217,184,120,.16),rgba(217,184,120,.07));
+    border:1px solid rgba(217,184,120,.55);
+  }
+  .demo-banner.show{display:flex}
+  .demo-banner .db-text{font-size:13.5px;line-height:1.55;color:var(--gold-2)}
+  .demo-banner .db-text b{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+  .demo-banner button{
+    font:inherit;font-weight:800;font-size:13px;cursor:pointer;min-height:44px;padding:10px 18px;
+    border-radius:10px;border:1px solid var(--gold);background:rgba(0,0,0,.35);color:var(--gold-2);
+  }
+  .gate{
+    position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:20px;
+    background:rgba(6,5,4,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .gate.show{display:grid}
+  .gate-card{
+    width:min(430px,100%);text-align:center;padding:34px 28px 28px;border-radius:20px;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid rgba(217,184,120,.45);box-shadow:0 30px 80px rgba(0,0,0,.7);
+  }
+  .gate-card.shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .gate-card h2{margin:14px 0 8px;font-family:Cinzel,serif;font-size:21px;letter-spacing:.16em;color:#f7efdd}
+  .gate-card p{margin:0 0 20px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+  .gate-card input{
+    width:100%;text-align:center;text-transform:uppercase;letter-spacing:.18em;font:inherit;font-weight:700;font-size:16px;
+    background:#0a0908;border:1px solid var(--line);border-radius:12px;color:var(--text);
+    padding:14px;min-height:54px;margin-bottom:12px;
+  }
+  .gate-card input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,184,120,.18)}
+  .gate-card .gate-err{display:none;margin:-2px 0 12px;font-size:13px;color:var(--danger)}
+  .gate-card .gate-alt{
+    margin-top:16px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;
+    cursor:pointer;padding:10px;min-height:40px;text-decoration:underline;text-underline-offset:3px;
+  }
+  .gate-card .gate-alt:hover{color:var(--gold-2)}
+  footer{text-align:center;margin-top:38px;font-size:11px;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="crest" id="crest">
+      <img id="crestImg" alt="">
+      <span class="crown" aria-hidden="true">♛</span>
+      <span class="mono" id="crestMono">MS</span>
+      <span class="sub">Marga</span>
+    </div>
+    <h1 id="pageTitle">INTRO MARGA MS</h1>
+    <p class="tagline">Official Member Introduction</p>
+    <div class="rule" aria-hidden="true"><span>◆</span></div>
+  </header>
+
+
+  <div class="demo-banner" id="demoBanner" role="status">
+    <div class="db-text"><b id="demoBannerTitle">Mode Contoh / Demo</b><br><span id="demoBannerText">Kartu ber-watermark CONTOH / DEMO dan hanya bisa diunduh satu kali.</span></div>
+    <button type="button" id="btnToggleDemo">Matikan Mode Demo</button>
+  </div>
+  <div class="layout">
+
+    <!-- ================= FORM ================= -->
+    <section class="card" aria-label="Formulir data anggota">
+      <h2>ISI DATA ANGGOTA</h2>
+      <p class="hint">Isi data, unggah foto, lalu kartu intro langsung jadi di pratinjau. Semua diproses di perangkat kamu — foto dan data tidak diunggah ke server mana pun.</p>
+
+      <p class="section-label">1 · Foto &amp; Gambar Marga</p>
+      <div class="uploads">
+        <div class="upload" id="upFace">
+          <img class="thumb" alt="Foto muka anggota">
+          <span class="up-icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          </span>
+          <span class="up-title">Foto Muka Anggota</span>
+          <span class="up-sub">Ketuk untuk pilih foto wajah</span>
+          <button type="button" class="remove" aria-label="Hapus foto muka">✕</button>
+          <input type="file" accept="image/*" aria-label="Unggah foto muka anggota">
+        </div>
+
+        <div class="upload" id="upTiktok">
+          <img class="thumb" alt="Foto profil TikTok">
+          <span class="up-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.1V2h-3.4v13.1a2.9 2.9 0 1 1-2-2.7V8.9a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.6 1.4V6.6c-.4 0-.8-.1-1.1-.3Z"/></svg>
+          </span>
+          <span class="up-title">Foto Profil TikTok</span>
+          <span class="up-sub">Screenshot / foto profil akunmu</span>
+          <button type="button" class="remove" aria-label="Hapus foto profil TikTok">✕</button>
+          <input type="file" accept="image/*" aria-label="Unggah foto profil TikTok">
+        </div>
+
+        <div class="upload" id="upMarga">
+          <img class="thumb" alt="Gambar marga">
+          <span class="up-icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span class="up-title">Logo / Gambar Marga</span>
+          <span class="up-sub">Jadi latar &amp; logo kartu</span>
+          <button type="button" class="remove" aria-label="Hapus gambar marga">✕</button>
+          <input type="file" accept="image/*" aria-label="Unggah logo atau gambar marga">
+        </div>
+      </div>
+
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="tglBg" checked> Gambar marga jadi latar kartu</label>
+        <label class="toggle"><input type="checkbox" id="tglLogo" checked> Tampilkan logo marga</label>
+      </div>
+
+      <p class="section-label">2 · Data Anggota</p>
+      <div class="grid2">
+        <div class="field" id="fNama">
+          <label for="inNama">Nama / Panggilan <span class="req">*</span></label>
+          <input type="text" id="inNama" placeholder="Nama kamu" maxlength="32" autocomplete="nickname">
+          <p class="err">Nama wajib diisi dulu ya.</p>
+        </div>
+        <div class="field">
+          <label for="inMarga">Nama Marga / Alias</label>
+          <input type="text" id="inMarga" placeholder="MS" maxlength="18">
+        </div>
+        <div class="field">
+          <label for="inKota">Asal Kota</label>
+          <input type="text" id="inKota" placeholder="Contoh: Lamongan" maxlength="30">
+        </div>
+        <div class="field" id="fUmur">
+          <label for="inUmur">Umur</label>
+          <input type="number" id="inUmur" placeholder="Umur" min="5" max="100" inputmode="numeric">
+          <p class="err">Umur harus antara 5–100 tahun.</p>
+        </div>
+        <div class="field">
+          <label for="inGender">Jenis Kelamin</label>
+          <select id="inGender">
+            <option value="">Pilih jenis kelamin</option>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+        <div class="field" id="fTiktok">
+          <label for="inTiktok">Username TikTok</label>
+          <input type="text" id="inTiktok" placeholder="@username" maxlength="25" autocapitalize="none" autocomplete="off" spellcheck="false">
+          <p class="err">Username hanya boleh huruf, angka, titik, dan underscore.</p>
+          <p class="tiktok-link" id="tiktokLink"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inJabatan">Jabatan di Marga</label>
+        <input type="text" id="inJabatan" placeholder="Member / Admin / Founder" maxlength="28" list="jabatanList">
+        <datalist id="jabatanList">
+          <option value="Founder"></option><option value="Ketua"></option><option value="Wakil Ketua"></option>
+          <option value="Admin"></option><option value="Moderator"></option><option value="Member"></option>
+          <option value="Member Baru"></option><option value="Senior"></option>
+        </datalist>
+      </div>
+
+      <div class="field">
+        <label for="inMotto">Motto / Kata-Kata <span class="char-count" id="mottoCount">0/110</span></label>
+        <textarea id="inMotto" placeholder="Tulis motto kamu…" maxlength="110"></textarea>
+      </div>
+
+      <p class="section-label">3 · Atur Foto &amp; Latar</p>
+      <div class="sliders">
+        <div class="slider">
+          <label for="rgZoom">Zoom foto muka <output id="oZoom">100%</output></label>
+          <input type="range" id="rgZoom" min="100" max="260" value="100">
+        </div>
+        <div class="slider">
+          <label for="rgBgDark">Gelap latar marga <output id="oBgDark">62%</output></label>
+          <input type="range" id="rgBgDark" min="20" max="92" value="62">
+        </div>
+        <div class="slider">
+          <label for="rgX">Geser foto kiri–kanan <output id="oX">0</output></label>
+          <input type="range" id="rgX" min="-100" max="100" value="0">
+        </div>
+        <div class="slider">
+          <label for="rgBgBlur">Blur latar marga <output id="oBgBlur">14</output></label>
+          <input type="range" id="rgBgBlur" min="0" max="40" value="14">
+        </div>
+        <div class="slider">
+          <label for="rgY">Geser foto atas–bawah <output id="oY">0</output></label>
+          <input type="range" id="rgY" min="-100" max="100" value="0">
+        </div>
+      </div>
+      <p class="drag-note">Tips: foto muka juga bisa digeser langsung dengan menyeretnya di kartu pratinjau.</p>
+
+      <p class="section-label">4 · Tema &amp; Ukuran Kartu</p>
+      <div class="swatches" id="swatches" role="group" aria-label="Pilihan tema warna kartu"></div>
+      <div style="height:14px"></div>
+      <div class="ratios" id="ratios" role="group" aria-label="Pilihan ukuran kartu">
+        <button type="button" class="ratio" data-ratio="4:5" aria-pressed="true"><b>4 : 5</b><small>Portrait · feed</small></button>
+        <button type="button" class="ratio" data-ratio="9:16" aria-pressed="false"><b>9 : 16</b><small>Story / TikTok</small></button>
+        <button type="button" class="ratio" data-ratio="1:1" aria-pressed="false"><b>1 : 1</b><small>Persegi</small></button>
+      </div>
+
+      <div style="height:22px"></div>
+      <button type="button" class="btn btn-gold" id="btnBuat">BUAT INTRO</button>
+      <p class="form-note">Isi data, pilih foto, lalu tekan BUAT INTRO. Kartu intro akan muncul di pratinjau dan siap diunduh sebagai PNG kualitas tinggi.</p>
+    </section>
+
+    <!-- ================= PREVIEW ================= -->
+    <section class="card preview-card" id="previewCard" aria-label="Pratinjau kartu intro">
+      <h2>KARTU INTRO</h2>
+      <p class="hint">Pratinjau berubah langsung setiap kamu mengetik atau mengganti foto. Hasil unduhan persis seperti kartu ini.</p>
+
+      <div class="canvas-shell">
+        <canvas id="card" width="1080" height="1350" aria-label="Kartu intro anggota"></canvas>
+        <div class="shine" id="shine"></div>
+      </div>
+
+      <div class="preview-meta">
+        <span class="live-dot">Pratinjau langsung</span>
+        <span id="sizeInfo">1080 × 1350 px · PNG</span>
+      </div>
+
+      <div style="height:14px"></div>
+      <button type="button" class="btn btn-gold" id="btnDownload">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
+        UNDUH PNG
+      </button>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btnShare">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.7-4M8.4 13.2l6.7 4"/></svg>
+          Bagikan
+        </button>
+        <button type="button" class="btn btn-ghost" id="btnCaption">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          Salin Caption
+        </button>
+        <button type="button" class="btn btn-danger-ghost" id="btnReset">Reset</button>
+      </div>
+      <p class="form-note">Gambar PNG akan tersimpan ke folder Download perangkat kamu.</p>
+    </section>
+  </div>
+
+  <footer>Respect · Loyalty · Solidarity</footer>
+</div>
+
+
+<div class="gate show" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card" id="gateCard">
+    <div class="crest" aria-hidden="true"><span class="crown">♛</span><span class="mono">MS</span><span class="sub">Marga</span></div>
+    <h2 id="gateTitle">MODE CONTOH / DEMO</h2>
+    <p id="gateText">Masukkan kode akses dari pemilik marga untuk mencoba membuat kartu intro satu kali. Hasilnya ber-watermark CONTOH / DEMO.</p>
+    <input type="text" id="gateCode" placeholder="KODE AKSES" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kode akses">
+    <p class="gate-err" id="gateErr">Kode salah. Periksa lagi ya.</p>
+    <button type="button" class="btn btn-gold" id="gateSubmit">MASUK DEMO</button>
+    <br>
+    <button type="button" class="gate-alt" id="gateAlt">Pemilik marga? Masuk mode penuh</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------------- state ---------------- */
+  var THEMES = [
+    {id:"emas",   name:"Emas Klasik", accent:"#d9b878", light:"#f0dcab", deep:"#8a6a2f", bg1:"#211a11", bg2:"#0d0b08"},
+    {id:"merah",  name:"Merah Marun", accent:"#e0785f", light:"#f4b8a4", deep:"#8c3a28", bg1:"#241211", bg2:"#0f0908"},
+    {id:"biru",   name:"Biru Malam",  accent:"#7fb2e5", light:"#c3dcf7", deep:"#3d6390", bg1:"#101824", bg2:"#080b10"},
+    {id:"ungu",   name:"Ungu Royal",  accent:"#b79ced", light:"#ddcffb", deep:"#6a4fa3", bg1:"#1a1426", bg2:"#0b0812"},
+    {id:"zamrud", name:"Hijau Zamrud",accent:"#6fd3a7", light:"#bdeeda", deep:"#2f7d5c", bg1:"#0f1f18", bg2:"#070d0a"},
+    {id:"perak",  name:"Perak",       accent:"#cfd6de", light:"#f2f5f8", deep:"#7c8794", bg1:"#1b1e22", bg2:"#0a0b0d"}
+  ];
+  var SIZES = {"4:5":[1080,1350], "9:16":[1080,1920], "1:1":[1350,1350]};
+
+  var state = {
+    theme: THEMES[0],
+    ratio: "4:5",
+    imgs: {face:null, tiktok:null, marga:null},
+    zoom: 1, offX: 0, offY: 0,
+    bgDark: 62, bgBlur: 14,
+    useBg: true, useLogo: true,
+    mode: "locked" /* locked | demo | full */
+  };
+  var HASHES = {
+    demo:  {sha:"6d6a61a78088fb8d97975000d43d984be7a2b399d56175a9ec425aa73f258e80", fnv:"96a875d3"},
+    owner: {sha:"afa60d22af23a8a468dcaeed5895a0e6ea791b7cc29300549d449729ea9f0e4b", fnv:"8a643580"}
+  };
+
+  var canvas = $("card"), ctx = canvas.getContext("2d");
+
+  function val(id){ return $(id).value.trim(); }
+  function data(){
+    var user = val("inTiktok").replace(/^@+/, "");
+    return {
+      nama: val("inNama"),
+      marga: val("inMarga") || "MS",
+      kota: val("inKota"),
+      umur: val("inUmur"),
+      gender: $("inGender").value,
+      tiktok: user,
+      jabatan: val("inJabatan"),
+      motto: val("inMotto")
+    };
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+
+  /* ---------------- canvas helpers ---------------- */
+  function rr(x,y,w,h,r){
+    r = Math.min(r, w/2, h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);     ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+  function archPath(x,y,w,h){
+    var r = w/2;
+    ctx.beginPath();
+    ctx.moveTo(x, y+h);
+    ctx.lineTo(x, y+r);
+    ctx.arc(x+r, y+r, r, Math.PI, 0);
+    ctx.lineTo(x+w, y+h);
+    ctx.closePath();
+  }
+  function drawCover(img, x, y, w, h, zoom, offX, offY){
+    var scale = Math.max(w/img.naturalWidth, h/img.naturalHeight) * (zoom||1);
+    var dw = img.naturalWidth*scale, dh = img.naturalHeight*scale;
+    var maxX = Math.max(0,(dw-w)/2), maxY = Math.max(0,(dh-h)/2);
+    var dx = x + (w-dw)/2 + Math.max(-maxX, Math.min(maxX, offX||0));
+    var dy = y + (h-dh)/2 + Math.max(-maxY, Math.min(maxY, offY||0));
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+  function fitFont(text, weight, family, startPx, maxW, minPx){
+    var px = startPx;
+    ctx.font = weight + " " + px + "px " + family;
+    while (ctx.measureText(text).width > maxW && px > minPx){
+      px -= 2; ctx.font = weight + " " + px + "px " + family;
+    }
+    return px;
+  }
+  function wrapText(text, maxW, maxLines){
+    var words = text.split(/\s+/), lines = [], line = "";
+    for (var i=0;i<words.length;i++){
+      var test = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && line){ lines.push(line); line = words[i]; }
+      else line = test;
+      if (lines.length === maxLines) break;
+    }
+    if (lines.length < maxLines && line) lines.push(line);
+    if (lines.length === maxLines){
+      var last = lines[maxLines-1];
+      while (ctx.measureText(last + "…").width > maxW && last.length > 1) last = last.slice(0,-1);
+      lines[maxLines-1] = last + "…";
+    }
+    return lines;
+  }
+  function spaced(text){
+    /* letter-spacing via ctx.letterSpacing when available; else plain */
+    try { ctx.letterSpacing = "6px"; } catch(e){}
+    var w = ctx.measureText(text).width;
+    return w;
+  }
+  function unspaced(){ try { ctx.letterSpacing = "0px"; } catch(e){} }
+
+  /* ---------------- draw card ---------------- */
+  function draw(){
+    var size = SIZES[state.ratio], W = size[0], H = size[1];
+    if (canvas.width !== W || canvas.height !== H){ canvas.width = W; canvas.height = H; }
+    var t = state.theme, d = data();
+    var cx = W/2;
+
+    /* background */
+    var g = ctx.createRadialGradient(cx, H*0.08, 60, cx, H*0.55, H*0.95);
+    g.addColorStop(0, t.bg1); g.addColorStop(1, t.bg2);
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+
+    if (state.imgs.marga && state.useBg){
+      ctx.save();
+      if (state.bgBlur > 0){ try { ctx.filter = "blur(" + state.bgBlur + "px) saturate(1.05)"; } catch(e){} }
+      /* overscan so blur edges don't show */
+      var pad = state.bgBlur * 2.4 + 4;
+      drawCover(state.imgs.marga, -pad, -pad, W + pad*2, H + pad*2, 1, 0, 0);
+      ctx.restore();
+      ctx.fillStyle = "rgba(8,6,4," + (state.bgDark/100) + ")";
+      ctx.fillRect(0,0,W,H);
+      var vg = ctx.createLinearGradient(0,0,0,H);
+      vg.addColorStop(0,"rgba(0,0,0,.35)"); vg.addColorStop(.35,"rgba(0,0,0,0)");
+      vg.addColorStop(.78,"rgba(0,0,0,.18)"); vg.addColorStop(1,"rgba(0,0,0,.55)");
+      ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
+    } else {
+      /* monogram watermark */
+      ctx.save();
+      ctx.globalAlpha = 0.055; ctx.fillStyle = t.light;
+      ctx.font = "800 560px Cinzel, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(d.marga.toUpperCase().slice(0,3), cx, H*0.52);
+      ctx.restore();
+      /* soft glow */
+      var glow = ctx.createRadialGradient(cx, H*0.3, 40, cx, H*0.3, 560);
+      glow.addColorStop(0, hexA(t.accent, .16)); glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glow; ctx.fillRect(0,0,W,H);
+    }
+
+    /* frames */
+    ctx.strokeStyle = hexA(t.accent, .75); ctx.lineWidth = 2.5;
+    rr(34,34,W-68,H-68,26); ctx.stroke();
+    ctx.strokeStyle = hexA(t.accent, .28); ctx.lineWidth = 1.2;
+    rr(48,48,W-96,H-96,20); ctx.stroke();
+    /* corner diamonds */
+    ctx.fillStyle = t.accent;
+    [[34,34],[W-34,34],[34,H-34],[W-34,H-34]].forEach(function(p){
+      ctx.save(); ctx.translate(p[0],p[1]); ctx.rotate(Math.PI/4);
+      ctx.fillRect(-6,-6,12,12); ctx.restore();
+    });
+
+    /* layout budget */
+    var fixed = 0;
+    var badgeR = 64, badgeCy = 64 + badgeR;                 fixed += 64 + badgeR*2 + 22;
+    var titleBlock = 118;                                    fixed += titleBlock;
+    var nameBlock = 128;                                     fixed += nameBlock;
+    var panelH = 258;                                        fixed += panelH + 26;
+    var mottoBlock = d.motto ? 96 : 26;                     fixed += mottoBlock;
+    var footerBlock = 78;                                    fixed += footerBlock;
+    var photoH = Math.max(250, Math.min(900, H - fixed - 30));
+    var photoW = Math.min(540, photoH * 1.08);
+
+    var y = 64;
+
+    /* logo badge */
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.65)"; ctx.shadowBlur = 34; ctx.shadowOffsetY = 12;
+    ctx.beginPath(); ctx.arc(cx, badgeCy, badgeR, 0, Math.PI*2);
+    ctx.fillStyle = "#14100b"; ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, badgeCy, badgeR-4, 0, Math.PI*2); ctx.clip();
+    if (state.imgs.marga && state.useLogo){
+      drawCover(state.imgs.marga, cx-badgeR, badgeCy-badgeR, badgeR*2, badgeR*2, 1, 0, 0);
+    } else {
+      var bg2 = ctx.createRadialGradient(cx+badgeR*.6, badgeCy-badgeR*.7, 8, cx, badgeCy, badgeR*1.5);
+      bg2.addColorStop(0, "#5a2620"); bg2.addColorStop(.5, t.bg1); bg2.addColorStop(1, "#0c0a08");
+      ctx.fillStyle = bg2; ctx.fillRect(cx-badgeR, badgeCy-badgeR, badgeR*2, badgeR*2);
+      ctx.fillStyle = "#f5ead2"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      fitFont(d.marga.toUpperCase(), "800", "Cinzel, serif", 58, badgeR*1.5, 26);
+      ctx.fillText(d.marga.toUpperCase(), cx, badgeCy + 4);
+    }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, badgeCy, badgeR, 0, Math.PI*2);
+    ctx.strokeStyle = t.accent; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, badgeCy, badgeR+9, 0, Math.PI*2);
+    ctx.strokeStyle = hexA(t.accent,.35); ctx.lineWidth = 1.4; ctx.stroke();
+    y = badgeCy + badgeR + 22;
+
+    /* headings */
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = hexA(t.light, .85);
+    ctx.font = "700 25px 'Plus Jakarta Sans', sans-serif";
+    spaced("OFFICIAL MEMBER CARD");
+    ctx.fillText("OFFICIAL MEMBER CARD", cx, y + 26);
+    unspaced();
+    ctx.fillStyle = "#f8f1de";
+    var title = "INTRO MARGA " + d.marga.toUpperCase();
+    fitFont(title, "700", "Cinzel, serif", 56, W-220, 30);
+    ctx.shadowColor = "rgba(0,0,0,.7)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 4;
+    ctx.fillText(title, cx, y + 92);
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    /* divider */
+    var dy = y + 116;
+    ctx.strokeStyle = hexA(t.accent,.65); ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(cx-190,dy); ctx.lineTo(cx-22,dy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx+22,dy); ctx.lineTo(cx+190,dy); ctx.stroke();
+    ctx.save(); ctx.translate(cx,dy); ctx.rotate(Math.PI/4);
+    ctx.fillStyle = t.accent; ctx.fillRect(-6,-6,12,12); ctx.restore();
+    y += titleBlock + 14;
+
+    /* main photo (arch) */
+    var px = cx - photoW/2, py = y;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.7)"; ctx.shadowBlur = 44; ctx.shadowOffsetY = 18;
+    archPath(px, py, photoW, photoH);
+    ctx.fillStyle = "#191410"; ctx.fill();
+    ctx.restore();
+    ctx.save();
+    archPath(px, py, photoW, photoH); ctx.clip();
+    if (state.imgs.face){
+      drawCover(state.imgs.face, px, py, photoW, photoH, state.zoom, state.offX*2.2, state.offY*2.2);
+      var shade = ctx.createLinearGradient(0, py+photoH*.62, 0, py+photoH);
+      shade.addColorStop(0,"rgba(0,0,0,0)"); shade.addColorStop(1,"rgba(0,0,0,.42)");
+      ctx.fillStyle = shade; ctx.fillRect(px,py,photoW,photoH);
+    } else {
+      var pg = ctx.createLinearGradient(px,py,px,py+photoH);
+      pg.addColorStop(0, hexA(t.accent,.20)); pg.addColorStop(1, "rgba(0,0,0,.25)");
+      ctx.fillStyle = pg; ctx.fillRect(px,py,photoW,photoH);
+      /* silhouette */
+      ctx.fillStyle = hexA(t.light,.4);
+      ctx.beginPath(); ctx.arc(cx, py+photoH*.40, photoW*.155, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(cx, py+photoH*.86, photoW*.30, photoH*.30, 0, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = hexA(t.light,.75);
+      ctx.font = "600 27px 'Plus Jakarta Sans', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Foto muka anggota", cx, py + photoH - 34);
+    }
+    ctx.restore();
+    archPath(px, py, photoW, photoH);
+    ctx.strokeStyle = t.accent; ctx.lineWidth = 3.5; ctx.stroke();
+    archPath(px-11, py-11, photoW+22, photoH+22);
+    ctx.strokeStyle = hexA(t.accent,.32); ctx.lineWidth = 1.4; ctx.stroke();
+    y = py + photoH + 30;
+
+    /* name */
+    var nama = (d.nama || "Nama Kamu").toUpperCase();
+    ctx.fillStyle = d.nama ? "#fdf8ec" : "rgba(248,241,222,.55)";
+    fitFont(nama, "700", "Cinzel, serif", 64, W-200, 30);
+    ctx.shadowColor = "rgba(0,0,0,.75)"; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+    ctx.textAlign = "center";
+    ctx.fillText(nama, cx, y + 52);
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+    /* jabatan pill */
+    var jabatan = (d.jabatan || "Member").toUpperCase();
+    ctx.font = "800 26px 'Plus Jakarta Sans', sans-serif";
+    var pillText = "◆  " + jabatan + "  ◆";
+    var pillW = ctx.measureText(pillText).width + 64;
+    var pillY = y + 72;
+    rr(cx-pillW/2, pillY, pillW, 50, 25);
+    ctx.fillStyle = hexA(t.accent,.16); ctx.fill();
+    ctx.strokeStyle = hexA(t.accent,.8); ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = t.light; ctx.textBaseline = "middle";
+    ctx.fillText(pillText, cx, pillY + 27);
+    ctx.textBaseline = "alphabetic";
+    y += nameBlock;
+
+    /* info panel — official form */
+    var panelX = 92, panelW = W - 184, panelY = y;
+    rr(panelX, panelY, panelW, panelH, 22);
+    ctx.fillStyle = "rgba(10,8,6,.58)"; ctx.fill();
+    ctx.strokeStyle = hexA(t.accent,.45); ctx.lineWidth = 1.6; ctx.stroke();
+
+    var colW = (panelW - 96) / 2, col1 = panelX + 44, col2 = panelX + 52 + colW;
+    ctx.strokeStyle = hexA(t.accent,.18); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cx, panelY+28); ctx.lineTo(cx, panelY+160); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(panelX+36, panelY+178); ctx.lineTo(panelX+panelW-36, panelY+178); ctx.stroke();
+
+    function infoCell(x, yy, label, value, placeholder){
+      ctx.textAlign = "left";
+      ctx.fillStyle = hexA(t.accent,.95);
+      ctx.font = "800 21px 'Plus Jakarta Sans', sans-serif";
+      try { ctx.letterSpacing = "3px"; } catch(e){}
+      ctx.fillText(label, x, yy);
+      unspaced();
+      ctx.fillStyle = value ? "#f8f1de" : "rgba(248,241,222,.42)";
+      fitFont(value || placeholder, "700", "'Plus Jakarta Sans', sans-serif", 34, colW-8, 22);
+      ctx.fillText(value || placeholder, x, yy + 44);
+    }
+    infoCell(col1, panelY+52,  "ASAL KOTA", d.kota, "—");
+    infoCell(col2, panelY+52,  "UMUR", d.umur ? d.umur + " Tahun" : "", "—");
+    infoCell(col1, panelY+132, "JENIS KELAMIN", d.gender, "—");
+    infoCell(col2, panelY+132, "MARGA", d.marga, "—");
+
+    /* TikTok row */
+    var ttCy = panelY + 218, ttR = 30, ttCx = panelX + 44 + ttR;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(ttCx, ttCy, ttR, 0, Math.PI*2); ctx.clip();
+    var ttImg = state.imgs.tiktok || state.imgs.face;
+    if (ttImg){
+      drawCover(ttImg, ttCx-ttR, ttCy-ttR, ttR*2, ttR*2, 1, 0, 0);
+    } else {
+      ctx.fillStyle = "#1d1915"; ctx.fillRect(ttCx-ttR, ttCy-ttR, ttR*2, ttR*2);
+      ctx.fillStyle = hexA(t.light,.8);
+      ctx.font = "800 30px Cinzel, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText((d.nama || "?").charAt(0).toUpperCase(), ttCx, ttCy+2);
+      ctx.textBaseline = "alphabetic";
+    }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(ttCx, ttCy, ttR, 0, Math.PI*2);
+    ctx.strokeStyle = t.accent; ctx.lineWidth = 2.4; ctx.stroke();
+
+    var tx = ttCx + ttR + 24;
+    ctx.textAlign = "left";
+    ctx.fillStyle = hexA(t.accent,.95);
+    ctx.font = "800 20px 'Plus Jakarta Sans', sans-serif";
+    try { ctx.letterSpacing = "3px"; } catch(e){}
+    ctx.fillText("TIKTOK", tx, ttCy - 16);
+    unspaced();
+    var handle = d.tiktok ? "@" + d.tiktok : "@username";
+    ctx.fillStyle = d.tiktok ? "#fdf8ec" : "rgba(248,241,222,.42)";
+    fitFont(handle, "800", "'Plus Jakarta Sans', sans-serif", 36, panelX+panelW-tx-40, 22);
+    ctx.fillText(handle, tx, ttCy + 32);
+
+    /* TikTok glyph right */
+    ctx.save();
+    ctx.translate(panelX+panelW-78, ttCy-26); ctx.scale(2.2,2.2);
+    ctx.fillStyle = hexA(t.light,.9);
+    ctx.beginPath();
+    ctx.moveTo(19.6,6.3); ctx.bezierCurveTo(18.1,6,16.9,4.8,16.1,2.2); ctx.lineTo(16.1,2);
+    ctx.lineTo(12.7,2); ctx.lineTo(12.7,15.1);
+    ctx.bezierCurveTo(12.7,16.7,11.4,18,9.8,18); ctx.bezierCurveTo(8.2,18,6.9,16.7,6.9,15.1);
+    ctx.bezierCurveTo(6.9,13.5,8.2,12.4,9.8,12.4); ctx.lineTo(10.7,12.4); ctx.lineTo(10.7,8.9);
+    ctx.bezierCurveTo(6.5,8.9,3.5,11.7,3.5,15.1); ctx.bezierCurveTo(3.5,18.6,6.3,21.3,9.8,21.3);
+    ctx.bezierCurveTo(13.2,21.3,16.1,18.5,16.1,15.1); ctx.lineTo(16.1,8.6);
+    ctx.bezierCurveTo(17.4,9.5,19,10,20.7,10); ctx.lineTo(20.7,6.6);
+    ctx.bezierCurveTo(20.3,6.6,19.9,6.5,19.6,6.3);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    y = panelY + panelH + 26;
+
+    /* motto */
+    if (d.motto){
+      ctx.textAlign = "center";
+      ctx.fillStyle = hexA(t.light,.95);
+      ctx.font = "italic 600 33px 'Playfair Display', serif";
+      var lines = wrapText("“" + d.motto + "”", W-260, 2);
+      lines.forEach(function(line, i){ ctx.fillText(line, cx, y + 34 + i*42); });
+      y += mottoBlock;
+    } else {
+      y += mottoBlock;
+    }
+
+    /* footer */
+    var fy = H - 98;
+    ctx.strokeStyle = hexA(t.accent,.4); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(cx-230, fy); ctx.lineTo(cx-22, fy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx+22, fy); ctx.lineTo(cx+230, fy); ctx.stroke();
+    ctx.save(); ctx.translate(cx,fy); ctx.rotate(Math.PI/4);
+    ctx.fillStyle = t.accent; ctx.fillRect(-5,-5,10,10); ctx.restore();
+    ctx.textAlign = "center";
+    ctx.fillStyle = hexA(t.light,.88);
+    ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
+    try { ctx.letterSpacing = "5px"; } catch(e){}
+    ctx.fillText("RESPECT • LOYALTY • SOLIDARITY", cx, fy + 46);
+    unspaced();
+
+    /* demo watermark */
+    if (state.mode === "demo"){
+      ctx.save();
+      ctx.translate(cx, H/2); ctx.rotate(-Math.PI/6.5);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "800 92px 'Plus Jakarta Sans', sans-serif";
+      try { ctx.letterSpacing = "10px"; } catch(e){}
+      ctx.fillStyle = "rgba(255,246,224,.20)";
+      ctx.strokeStyle = "rgba(0,0,0,.28)"; ctx.lineWidth = 2;
+      for (var wy = -H; wy <= H; wy += 300){
+        for (var wx = -W; wx <= W; wx += 760){
+          ctx.strokeText("CONTOH / DEMO", wx, wy);
+          ctx.fillText("CONTOH / DEMO", wx, wy);
+        }
+      }
+      unspaced();
+      ctx.restore();
+      /* demo strip */
+      ctx.fillStyle = "rgba(10,8,6,.72)";
+      ctx.fillRect(34, H-34-52, W-68, 52);
+      ctx.strokeStyle = hexA(t.accent,.6); ctx.lineWidth = 1.4;
+      ctx.strokeRect(34, H-34-52, W-68, 52);
+      ctx.fillStyle = t.light; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "800 26px 'Plus Jakarta Sans', sans-serif";
+      try { ctx.letterSpacing = "6px"; } catch(e){}
+      ctx.fillText("CONTOH / DEMO — BUKAN KARTU RESMI", cx, H-34-25);
+      unspaced(); ctx.textBaseline = "alphabetic";
+    }
+  }
+
+  function hexA(hex, a){
+    var n = parseInt(hex.slice(1), 16);
+    return "rgba(" + ((n>>16)&255) + "," + ((n>>8)&255) + "," + (n&255) + "," + a + ")";
+  }
+
+  /* ---------------- uploads ---------------- */
+  function setupUpload(boxId, key, onDone){
+    var box = $(boxId), input = box.querySelector("input[type=file]"),
+        thumb = box.querySelector(".thumb"), remove = box.querySelector(".remove");
+    function loadFile(file){
+      if (!file) return;
+      if (!/^image\//.test(file.type)){ toast("File itu bukan gambar. Pilih foto ya."); return; }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        state.imgs[key] = img;
+        thumb.src = url;
+        box.classList.add("has-img");
+        if (onDone) onDone(url);
+        draw();
+        toast("Foto terpasang di kartu.");
+      };
+      img.onerror = function(){ toast("Gambar tidak bisa dibaca, coba file lain."); };
+      img.src = url;
+    }
+    input.addEventListener("change", function(){ loadFile(input.files[0]); });
+    box.addEventListener("click", function(e){
+      if (e.target !== input && !remove.contains(e.target)) input.click();
+    });
+    remove.addEventListener("click", function(e){
+      e.preventDefault(); e.stopPropagation();
+      state.imgs[key] = null; input.value = ""; thumb.removeAttribute("src");
+      box.classList.remove("has-img");
+      if (onDone) onDone(null);
+      draw();
+    });
+    ["dragenter","dragover"].forEach(function(ev){
+      box.addEventListener(ev, function(e){ e.preventDefault(); box.classList.add("drag"); });
+    });
+    ["dragleave","drop"].forEach(function(ev){
+      box.addEventListener(ev, function(e){ e.preventDefault(); box.classList.remove("drag"); });
+    });
+    box.addEventListener("drop", function(e){
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      loadFile(f);
+    });
+  }
+  setupUpload("upFace", "face");
+  setupUpload("upTiktok", "tiktok");
+  setupUpload("upMarga", "marga", function(url){
+    var crestImg = $("crestImg");
+    if (url){ crestImg.src = url; crestImg.style.display = "block"; $("crestMono").style.display = "none"; }
+    else { crestImg.removeAttribute("src"); crestImg.style.display = "none"; $("crestMono").style.display = ""; }
+  });
+
+  /* ---------------- inputs ---------------- */
+  ["inNama","inMarga","inKota","inUmur","inGender","inTiktok","inJabatan","inMotto"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      $(id).closest(".field").classList.remove("invalid");
+      syncMeta(); draw();
+    });
+    $(id).addEventListener("change", function(){ syncMeta(); draw(); });
+  });
+
+  function syncMeta(){
+    var d = data();
+    $("pageTitle").textContent = "INTRO MARGA " + d.marga.toUpperCase();
+    $("crestMono").textContent = d.marga.toUpperCase().slice(0,3);
+    $("mottoCount").textContent = $("inMotto").value.length + "/110";
+    var link = $("tiktokLink");
+    if (/^[A-Za-z0-9._]{2,24}$/.test(d.tiktok)){
+      link.style.display = "block";
+      link.innerHTML = "";
+      var a = document.createElement("a");
+      a.href = "https://www.tiktok.com/@" + d.tiktok;
+      a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "↗ Buka profil tiktok.com/@" + d.tiktok;
+      link.appendChild(a);
+    } else {
+      link.style.display = "none"; link.innerHTML = "";
+    }
+  }
+
+  /* sliders */
+  function bindRange(id, outId, fmt, apply){
+    var el = $(id);
+    el.addEventListener("input", function(){
+      $(outId).textContent = fmt(+el.value);
+      apply(+el.value); draw();
+    });
+  }
+  bindRange("rgZoom","oZoom", function(v){return v+"%";}, function(v){ state.zoom = v/100; });
+  bindRange("rgX","oX", function(v){return v;}, function(v){ state.offX = v; });
+  bindRange("rgY","oY", function(v){return v;}, function(v){ state.offY = v; });
+  bindRange("rgBgDark","oBgDark", function(v){return v+"%";}, function(v){ state.bgDark = v; });
+  bindRange("rgBgBlur","oBgBlur", function(v){return v;}, function(v){ state.bgBlur = v; });
+
+  $("tglBg").addEventListener("change", function(){ state.useBg = this.checked; draw(); });
+  $("tglLogo").addEventListener("change", function(){ state.useLogo = this.checked; draw(); });
+
+  /* themes */
+  var sw = $("swatches");
+  THEMES.forEach(function(t, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "swatch";
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.innerHTML = '<span class="dot" style="background:linear-gradient(135deg,' + t.light + ',' + t.deep + ')"></span>' + t.name;
+    b.addEventListener("click", function(){
+      state.theme = t;
+      sw.querySelectorAll(".swatch").forEach(function(el){ el.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      draw();
+    });
+    sw.appendChild(b);
+  });
+
+  /* ratios */
+  $("ratios").querySelectorAll(".ratio").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.ratio = b.getAttribute("data-ratio");
+      $("ratios").querySelectorAll(".ratio").forEach(function(el){ el.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      var s = SIZES[state.ratio];
+      $("sizeInfo").textContent = s[0] + " × " + s[1] + " px · PNG";
+      draw();
+    });
+  });
+
+  /* drag photo on canvas */
+  var dragging = null;
+  canvas.addEventListener("pointerdown", function(e){
+    if (!state.imgs.face) return;
+    dragging = {x:e.clientX, y:e.clientY, ox:state.offX, oy:state.offY};
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    var rect = canvas.getBoundingClientRect();
+    var scale = canvas.width / rect.width;
+    state.offX = clamp(dragging.ox + (e.clientX - dragging.x) * scale / 2.2, -100, 100);
+    state.offY = clamp(dragging.oy + (e.clientY - dragging.y) * scale / 2.2, -100, 100);
+    $("rgX").value = Math.round(state.offX); $("oX").textContent = Math.round(state.offX);
+    $("rgY").value = Math.round(state.offY); $("oY").textContent = Math.round(state.offY);
+    draw();
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    canvas.addEventListener(ev, function(){ dragging = null; });
+  });
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+
+  /* ---------------- validation ---------------- */
+  function validate(){
+    var d = data(), ok = true, first = null;
+    function mark(fieldId, bad, inputId){
+      $(fieldId).classList.toggle("invalid", bad);
+      if (bad){ ok = false; if (!first) first = $(inputId); }
+    }
+    mark("fNama", !d.nama, "inNama");
+    mark("fUmur", !!d.umur && (+d.umur < 5 || +d.umur > 100), "inUmur");
+    mark("fTiktok", !!d.tiktok && !/^[A-Za-z0-9._]{2,24}$/.test(d.tiktok), "inTiktok");
+    if (first){ first.focus({preventScroll:false}); first.scrollIntoView({behavior:"smooth", block:"center"}); }
+    return ok;
+  }
+
+  /* ---------------- actions ---------------- */
+  $("btnBuat").addEventListener("click", function(){
+    if (!validate()){ toast("Ada isian yang perlu diperbaiki dulu."); return; }
+    draw();
+    var shine = $("shine");
+    shine.classList.remove("go"); void shine.offsetWidth; shine.classList.add("go");
+    $("previewCard").scrollIntoView({behavior:"smooth", block:"start"});
+    toast(state.imgs.face ? "Kartu intro jadi. Tinggal unduh PNG-nya." : "Kartu jadi — unggah foto muka biar makin keren.");
+  });
+
+  function fileName(){
+    var d = data();
+    var slug = (d.nama || "anggota").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    return "intro-marga-" + (slug || "anggota") + ".png";
+  }
+  function canvasBlob(cb){ canvas.toBlob(function(b){ cb(b); }, "image/png"); }
+
+  $("btnDownload").addEventListener("click", function(){
+    if (!validate()){ toast("Isi nama dulu sebelum mengunduh."); return; }
+    canvasBlob(function(blob){
+      if (!blob){ toast("Gagal membuat PNG, coba lagi."); return; }
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      toast("PNG tersimpan ke folder Download.");
+      afterExport();
+    });
+  });
+
+  $("btnShare").addEventListener("click", function(){
+    if (!validate()){ toast("Isi nama dulu sebelum membagikan."); return; }
+    canvasBlob(function(blob){
+      if (!blob){ toast("Gagal membuat PNG, coba lagi."); return; }
+      var file = new File([blob], fileName(), {type:"image/png"});
+      if (navigator.canShare && navigator.canShare({files:[file]})){
+        navigator.share({files:[file], title:"Intro Marga", text:caption()})
+          .then(function(){ afterExport(); })
+          .catch(function(){ /* user cancelled */ });
+      } else {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = fileName();
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        toast("Perangkat ini belum mendukung bagikan file — PNG diunduh, tinggal kirim manual.");
+        afterExport();
+      }
+    });
+  });
+
+  function caption(){
+    var d = data(), lines = [];
+    lines.push("INTRO MARGA " + d.marga.toUpperCase());
+    lines.push("");
+    lines.push("Nama: " + (d.nama || "-"));
+    if (d.kota) lines.push("Asal: " + d.kota);
+    if (d.umur) lines.push("Umur: " + d.umur + " Tahun");
+    if (d.gender) lines.push("Jenis kelamin: " + d.gender);
+    lines.push("Jabatan: " + (d.jabatan || "Member"));
+    if (d.tiktok) lines.push("TikTok: @" + d.tiktok);
+    if (d.motto){ lines.push(""); lines.push("“" + d.motto + "”"); }
+    lines.push("");
+    lines.push("Respect • Loyalty • Solidarity");
+    return lines.join("\n");
+  }
+
+  $("btnCaption").addEventListener("click", function(){
+    if (!validate()){ toast("Isi nama dulu sebelum menyalin caption."); return; }
+    var text = caption();
+    function done(){ toast("Caption tersalin — tinggal tempel di TikTok."); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    ta.remove();
+  }
+
+  var resetArmed = false, resetTimer = null;
+  $("btnReset").addEventListener("click", function(){
+    var btn = this;
+    if (!resetArmed){
+      resetArmed = true;
+      btn.textContent = "Yakin reset?"; btn.classList.add("confirm");
+      resetTimer = setTimeout(function(){
+        resetArmed = false; btn.textContent = "Reset"; btn.classList.remove("confirm");
+      }, 3500);
+      return;
+    }
+    clearTimeout(resetTimer); resetArmed = false;
+    btn.textContent = "Reset"; btn.classList.remove("confirm");
+    ["inNama","inMarga","inKota","inUmur","inTiktok","inJabatan","inMotto"].forEach(function(id){ $(id).value = ""; });
+    $("inGender").value = "";
+    document.querySelectorAll(".field.invalid").forEach(function(f){ f.classList.remove("invalid"); });
+    ["upFace","upTiktok","upMarga"].forEach(function(id){
+      var box = $(id);
+      box.classList.remove("has-img");
+      box.querySelector("input[type=file]").value = "";
+      box.querySelector(".thumb").removeAttribute("src");
+    });
+    state.imgs = {face:null, tiktok:null, marga:null};
+    state.zoom = 1; state.offX = 0; state.offY = 0; state.bgDark = 62; state.bgBlur = 14;
+    $("rgZoom").value = 100; $("oZoom").textContent = "100%";
+    $("rgX").value = 0; $("oX").textContent = "0";
+    $("rgY").value = 0; $("oY").textContent = "0";
+    $("rgBgDark").value = 62; $("oBgDark").textContent = "62%";
+    $("rgBgBlur").value = 14; $("oBgBlur").textContent = "14";
+    $("tglBg").checked = true; $("tglLogo").checked = true;
+    state.useBg = true; state.useLogo = true;
+    var crestImg = $("crestImg");
+    crestImg.removeAttribute("src"); crestImg.style.display = "none";
+    $("crestMono").style.display = "";
+    syncMeta(); draw();
+    toast("Formulir dikosongkan. Siap buat intro baru.");
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+
+  /* ---------------- demo gate ---------------- */
+  var gatePurpose = "demo";
+  function fnv(str){
+    var x = 0x811c9dc5;
+    for (var i=0;i<str.length;i++){ x ^= str.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
+    return ("0000000" + x.toString(16)).slice(-8);
+  }
+  function checkCode(kind, raw){
+    var code = (raw || "").trim().toUpperCase();
+    if (!code) return Promise.resolve(false);
+    if (window.crypto && crypto.subtle && crypto.subtle.digest){
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function(buf){
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){
+          return ("0" + b.toString(16)).slice(-2);
+        }).join("");
+        return hex === HASHES[kind].sha;
+      }).catch(function(){ return fnv(code) === HASHES[kind].fnv; });
+    }
+    return Promise.resolve(fnv(code) === HASHES[kind].fnv);
+  }
+  var GATE_TEXT = {
+    demo:     {title:"MODE CONTOH / DEMO", text:"Masukkan kode akses dari pemilik marga untuk mencoba membuat kartu intro satu kali. Hasilnya ber-watermark CONTOH / DEMO.", btn:"MASUK DEMO", alt:"Pemilik marga? Masuk mode penuh"},
+    owner:    {title:"MODE PENUH PEMILIK", text:"Masukkan kode pemilik untuk membuka semua fitur tanpa watermark.", btn:"MASUK MODE PENUH", alt:"Kembali ke mode contoh / demo"},
+    disable:  {title:"MATIKAN MODE DEMO", text:"Masukkan kode pemilik untuk mematikan mode demo dan membuka mode penuh tanpa watermark.", btn:"MATIKAN DEMO", alt:"Batal, tetap di mode demo"},
+    finished: {title:"DEMO SELESAI", text:"Terima kasih sudah mencoba. Contoh demo hanya bisa dipakai satu kali unduhan. Pemilik marga bisa membuka lagi dengan kode pemilik.", btn:"BUKA DENGAN KODE PEMILIK", alt:""}
+  };
+  function openGate(purpose){
+    gatePurpose = purpose;
+    var g = GATE_TEXT[purpose];
+    $("gateTitle").textContent = g.title;
+    $("gateText").textContent = g.text;
+    $("gateSubmit").textContent = g.btn;
+    var alt = $("gateAlt");
+    alt.textContent = g.alt;
+    alt.style.display = g.alt ? "" : "none";
+    $("gateCode").value = "";
+    $("gateErr").style.display = "none";
+    $("gate").classList.add("show");
+    document.body.classList.add("locked");
+    var w=document.querySelector(".wrap"); if(w) w.setAttribute("inert","");
+    setTimeout(function(){ $("gateCode").focus(); }, 60);
+  }
+  function closeGate(){
+    $("gate").classList.remove("show");
+    document.body.classList.remove("locked");
+    var w=document.querySelector(".wrap"); if(w) w.removeAttribute("inert");
+  }
+  function setMode(mode){
+    state.mode = mode;
+    var banner = $("demoBanner");
+    if (mode === "demo"){
+      banner.classList.add("show");
+      $("demoBannerTitle").textContent = "Mode Contoh / Demo aktif";
+      $("demoBannerText").textContent = "Kartu ber-watermark CONTOH / DEMO dan hanya bisa diunduh satu kali.";
+      $("btnToggleDemo").textContent = "Matikan Mode Demo";
+    } else if (mode === "full"){
+      banner.classList.add("show");
+      $("demoBannerTitle").textContent = "Mode Penuh Pemilik";
+      $("demoBannerText").textContent = "Tanpa watermark, unduh sepuasnya. Aktifkan mode demo lagi sebelum memberi contoh ke teman.";
+      $("btnToggleDemo").textContent = "Aktifkan Mode Demo";
+    } else {
+      banner.classList.remove("show");
+    }
+    draw();
+  }
+  function gateFail(){
+    $("gateErr").style.display = "block";
+    var card = $("gateCard");
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    $("gateCode").select();
+  }
+  $("gateSubmit").addEventListener("click", function(){
+    var raw = $("gateCode").value;
+    if (gatePurpose === "demo"){
+      checkCode("demo", raw).then(function(okDemo){
+        if (okDemo){ closeGate(); setMode("demo"); toast("Mode demo aktif. Silakan coba buat kartu intromu."); return; }
+        checkCode("owner", raw).then(function(okOwner){
+          if (okOwner){ closeGate(); setMode("full"); toast("Selamat datang, pemilik marga. Mode penuh aktif."); }
+          else gateFail();
+        });
+      });
+    } else {
+      checkCode("owner", raw).then(function(ok){
+        if (ok){ closeGate(); setMode("full"); toast("Mode demo dimatikan. Mode penuh aktif."); }
+        else gateFail();
+      });
+    }
+  });
+  $("gateCode").addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); $("gateSubmit").click(); }
+  });
+  $("gateAlt").addEventListener("click", function(){
+    if (gatePurpose === "demo") openGate("owner");
+    else if (gatePurpose === "owner") openGate("demo");
+    else if (gatePurpose === "disable") closeGate();
+  });
+  $("btnToggleDemo").addEventListener("click", function(){
+    if (state.mode === "demo") openGate("disable");
+    else if (state.mode === "full"){ setMode("locked"); openGate("demo"); }
+  });
+  function afterExport(){
+    if (state.mode !== "demo") return;
+    setTimeout(function(){ openGate("finished"); }, 900);
+  }
+
+  /* init */
+  syncMeta(); draw();
+  openGate("demo");
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>

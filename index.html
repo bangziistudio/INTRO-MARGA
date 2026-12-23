@@ -2049,45 +2049,5 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 })();
 </script>
-<style>
-#gateOverlay{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 20%,#2a2a2a 0,#000000 55%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif;color:#fff}
-#gateOverlay .gate-card{width:min(420px,100%);background:rgba(10,10,10,.94);border:1px solid #e8e8e8;border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 0 40px rgba(255,255,255,.28),0 0 60px rgba(255,255,255,.12)}
-#gateOverlay h1{font-size:24px;margin:0 0 8px;color:#ffffff;letter-spacing:.5px}
-#gateOverlay p{color:#dddddd;font-size:14px;line-height:1.5}
-#gateCode{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #e8e8e8;background:#111111;color:#fff;font-size:17px;text-align:center;outline:none}
-#gateBtn{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#ffffff,#bbbbbb);color:#111;font-weight:800;font-size:16px;cursor:pointer}
-#gateMsg{min-height:20px;color:#ff9d9d;font-size:13px}
-body.gate-locked .wrap{visibility:hidden}
-</style>
-<div id="gateOverlay"><div class="gate-card">
-<h1>MEMBER INTI MARGA TIKTOK</h1>
-<p>Masukkan kode akses untuk membuka poster kartu perkenalan.</p>
-<input id="gateCode" type="text" autocomplete="off" autocapitalize="off" placeholder="Kode akses">
-<button id="gateBtn" type="button">MASUK</button>
-<p id="gateMsg"></p>
-<p style="font-size:12px;color:#aaaaaa">SATU MARGA • SATU TUJUAN • SATU KELUARGA</p>
-</div></div>
-<script>
-(function(){
-document.body.classList.add('gate-locked');
-var DEMO_HASH="3d9374d0ae1866dc52e892aafa0ac3d1dec340e734eafca3cc995fd22bff4dce", OWNER_HASH="d2aafc4cb0fc61fbd2bee5b4653435b4e2f6f794ca244cd46c035c99f5ba71e4";
-var input=document.getElementById('gateCode'), btn=document.getElementById('gateBtn'), msg=document.getElementById('gateMsg');
-async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
-async function tryOpen(){
- var code=(input.value||'').trim().toLowerCase();
- if(!code){msg.textContent='Masukkan kode dulu.';return}
- var h=await sha(code);
- if(h===OWNER_HASH){openGate();return}
- if(h===DEMO_HASH){
-   if(localStorage.getItem('introMargaDemoUsed')==='1'){msg.textContent='Kode demo sudah dipakai di perangkat ini. Minta kode akses untuk lanjut.';return}
-   localStorage.setItem('introMargaDemoUsed','1');openGate();return
- }
- msg.textContent='Kode salah. Periksa lagi ya.';
-}
-function openGate(){document.getElementById('gateOverlay').remove();document.body.classList.remove('gate-locked')}
-btn.addEventListener('click',tryOpen);
-input.addEventListener('keydown',function(e){if(e.key==='Enter')tryOpen()});
-})();
-</script>
 </body>
 </html>
